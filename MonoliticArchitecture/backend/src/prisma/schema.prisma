@@ -1,0 +1,50 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlserver"
+  url      = env("DATABASE_URL")
+}
+
+model Chapters {
+  ChapterID     Int       @id @default(autoincrement())
+  StoryID       Int      @db.Int
+  Title         String    @db.NVarChar(100)
+  Content       String   @db.NVarChar(Max)
+  ChapterNumber Int      @db.Int
+  CreatedAt     DateTime? @db.DateTime
+  UpdatedAt     DateTime? @db.DateTime
+  ImagePath     String?   @db.NVarChar(Max)
+}
+
+model ReadingLists {
+  ReadingListID Int       @id @default(autoincrement())
+  UserID        Int?      @db.Int
+  StoryID       Int?      @db.Int
+  AddedAt       DateTime? @db.DateTime
+
+}
+
+model Stories {
+  StoryID        Int            @id @default(autoincrement())
+  Title          String         @db.NVarChar(100)
+  Description    String?        @db.NVarChar(Max)
+  AuthorID       Int?           @db.Int
+  Status         String?        @db.NVarChar(20)
+  CreatedAt      DateTime?      @db.DateTime
+  UpdatedAt      DateTime?      @db.DateTime
+  Genre          String?        @db.NVarChar(50)
+  MaturityRating String?        @db.NVarChar(20)
+  ImagePath      String?        @db.NVarChar(Max)
+}
+
+
+
+model Users {
+  UserID       Int            @id @default(autoincrement()) // Clave primaria
+  Username     String         @db.NVarChar(50)             // No nulo
+  Email        String         @unique @db.NVarChar(100)    // Único y no nulo
+  CreatedAt    DateTime?      @db.DateTime                // Puede ser nulo
+  Password     String        @db.NVarChar(255)           // Puede ser nulo
+}
